@@ -38,3 +38,29 @@ repairs it. History store writes are atomic (temp file + rename).
 Instructor workbook all_stocks_5yr.xlsx filtered to NVDA by scripts/extract_nvda.py
 (selection only, no value changes): 1259 rows 2013-02-08..2018-02-07, 0 quarantined,
 UP fraction 0.5405 (report: evidence/data_quality_report.json).
+
+## D10 — Features and model
+Six backward-looking features (1/2/5-day log returns, 10-day return volatility, intraday
+range, 20-day log-volume z-score). Candidates: L2 logistic regression (C=0.1) and a small
+HistGradientBoosting; the lower walk-forward Brier wins. Probabilities are shrunk toward
+the causal baseline: p = b + lambda*(p_model - b), lambda chosen from a frozen grid
+(0..1) by walk-forward Brier; lambda=0 means "serve the baseline" when the model has no skill.
+If a feature row is incomplete, the baseline probability is served (no abstention).
+
+## D11 — Walk-forward evaluation
+Expanding window, first fit after 250 labelled rows, refit every 20 sessions. A model that
+predicts rows from date d is trained only on rows whose label matured by d (next_date <= d).
+The baseline is recomputed causally per row (last 60 matured labels, clipped 0.05..0.95),
+exactly like the instructor's scoring rule. Reported: Brier, log loss, accuracy, balanced
+accuracy, baseline Brier, skill. Lambda selection uses the same rows (mild optimism; noted).
+
+## D12 — MLflow file store, models committed
+MLflow 3.18 refuses the file store unless MLFLOW_ALLOW_FILE_STORE=true; we opt in because
+sqlite needs extra heavy packages on a slow link. mlruns/ and models/ are small and are
+committed so the instructor can inspect runs and reload the served model.
+
+## D13 — Quality gate (fixed in src/policy.py)
+Promote only if: >= 100 walk-forward predictions, candidate Brier <= baseline Brier on the
+same rows, and (when an incumbent exists) candidate Brier <= incumbent Brier + 0.002.
+Failing candidates are registered but never served. Registry keeps the previous model;
+a corrupted/missing serving artifact (sha256 mismatch) falls back to it automatically.

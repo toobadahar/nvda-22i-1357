@@ -1,0 +1,9 @@
+artifact_location: file:///home/tooba/nvda-22i-1357/mlruns/414545801651444277
+creation_time: 1796454172322
+effective_trace_archival_retention: null
+experiment_id: '414545801651444277'
+last_update_time: 1796454172322
+lifecycle_stage: active
+name: nvda-direction
+trace_location: null
+workspace: default

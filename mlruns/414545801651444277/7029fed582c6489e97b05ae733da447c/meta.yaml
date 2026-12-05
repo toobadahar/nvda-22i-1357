@@ -1,0 +1,14 @@
+artifact_uri: file:///home/tooba/nvda-22i-1357/mlruns/414545801651444277/7029fed582c6489e97b05ae733da447c/artifacts
+end_time: 1796454181254
+entry_point_name: ''
+experiment_id: '414545801651444277'
+lifecycle_stage: active
+run_id: 7029fed582c6489e97b05ae733da447c
+run_name: nvda-v2
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1796454181222
+status: 3
+tags: []
+user_id: tooba

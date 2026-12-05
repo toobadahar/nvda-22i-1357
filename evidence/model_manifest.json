@@ -1,0 +1,78 @@
+{
+  "serving": {
+    "trained_through": "2018-02-07",
+    "as_of": "2018-02-07",
+    "data_sha256": "6037638e0fd9636d2809a520d7210c8c74c55f47d76f0d87f249b85ff44acbd8",
+    "data_path": "data/nvda.csv",
+    "dvc_md5": "42b763422347afac23e5491c4f9b03a7",
+    "git_commit": "926be280ccdcc103fda3c01654596951149e6ca2",
+    "kind": "logreg",
+    "shrink": 0.5,
+    "validation_metrics": {
+      "shrink": 0.5,
+      "n": 998,
+      "brier": 0.2492814204603151,
+      "log_loss": 0.6917151736917712,
+      "accuracy": 0.5190380761523046,
+      "balanced_accuracy": 0.48146917068306466,
+      "baseline_brier": 0.25146849254063686,
+      "coverage": 1.0,
+      "skill_vs_baseline": 0.008697201220818296
+    },
+    "evaluation": {
+      "logreg": {
+        "shrink": 0.5,
+        "n": 998,
+        "brier": 0.2492814204603151,
+        "log_loss": 0.6917151736917712,
+        "accuracy": 0.5190380761523046,
+        "balanced_accuracy": 0.48146917068306466,
+        "baseline_brier": 0.25146849254063686,
+        "coverage": 1.0,
+        "skill_vs_baseline": 0.008697201220818296
+      },
+      "hgb": {
+        "shrink": 0.25,
+        "n": 998,
+        "brier": 0.2502996966810651,
+        "log_loss": 0.6938272460025637,
+        "accuracy": 0.5370741482965932,
+        "balanced_accuracy": 0.5045379554676385,
+        "baseline_brier": 0.25146849254063686,
+        "coverage": 1.0,
+        "skill_vs_baseline": 0.004647881918578234
+      }
+    },
+    "mlflow_run_id": "7029fed582c6489e97b05ae733da447c",
+    "model_version": "nvda-v2",
+    "model_path": "models/nvda-v2/model.joblib",
+    "model_sha256": "84c4abbe62cc91d43229ac88cccdd89ca688a0437538e183cfea4f59216d6c1f",
+    "registered_at": "2026-12-05T07:03:01Z"
+  },
+  "last_training": {
+    "version": "nvda-v2",
+    "gate": {
+      "passed": true,
+      "checks": {
+        "min_eval": true,
+        "beats_baseline": true,
+        "finite": true,
+        "not_worse_than_incumbent": true
+      },
+      "criteria": {
+        "GATE_MIN_EVAL": 100,
+        "GATE_MAX_BRIER_RATIO": 1.0,
+        "GATE_INCUMBENT_TOLERANCE": 0.002
+      }
+    },
+    "promotion": {
+      "at": "2026-12-05T07:03:01Z",
+      "action": "PROMOTE",
+      "reason": "initial/retrain quality gate passed",
+      "old_version": "nvda-v1",
+      "old_sha256": "5389b45c43fb773ad9fa8dfccf73ca716a19cd767585f5b8d1729e8481057477",
+      "new_version": "nvda-v2",
+      "new_sha256": "84c4abbe62cc91d43229ac88cccdd89ca688a0437538e183cfea4f59216d6c1f"
+    }
+  }
+}
