@@ -1,6 +1,6 @@
 PY ?= python
 
-.PHONY: install test train up down
+.PHONY: install test train up down docker-test docker-train
 
 install:
 	$(PY) -m pip install -e ".[dev]"
@@ -16,3 +16,9 @@ up:
 
 down:
 	docker compose down
+
+docker-test:
+	docker compose exec app python -m pytest
+
+docker-train:
+	docker compose exec app python -m src.train

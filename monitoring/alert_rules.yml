@@ -1,0 +1,27 @@
+groups:
+  - name: nvda
+    rules:
+      - alert: NvdaDriftDetected
+        expr: nvda_drift_detected == 1
+        labels: {severity: warning}
+        annotations:
+          summary: "NVDA drift detected: automatic retraining has been triggered"
+
+      - alert: NvdaDataValidationFailures
+        expr: increase(nvda_data_validation_failures_total[15m]) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "NVDA snapshot failed data validation (bars quarantined)"
+
+      - alert: NvdaSubmissionFailures
+        expr: increase(nvda_submission_failures_total[15m]) > 2
+        labels: {severity: critical}
+        annotations:
+          summary: "NVDA prediction submissions are failing"
+
+      - alert: NvdaServiceDown
+        expr: up{job="nvda"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "NVDA service is not being scraped"

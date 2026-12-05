@@ -1,0 +1,103 @@
+name: nvda
+
+# Same command for both modes: docker compose up --build -d
+# Mode, credentials and Slack webhook come from .env (never committed).
+# Optional profiles: --profile mock (local mock market), --profile mlflow (MLflow UI).
+
+x-app-env: &app-env
+  MODELS_PATH: /models
+  MLFLOW_TRACKING_URI: file:/mlruns
+  DATASET_PATH: ${DATASET_PATH:-/data/nvda.csv}
+  EVIDENCE_PATH: ${EVIDENCE_PATH:-/evidence}
+
+services:
+  app:
+    build: .
+    image: nvda-app:local
+    env_file:
+      - path: .env
+        required: false
+    environment: *app-env
+    ports:
+      - "8000:8000"
+    volumes:
+      - evidence:/evidence
+      - models:/models
+      - mlruns:/mlruns
+      - ./data:/data:ro
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alert_rules.yml:/etc/prometheus/alert_rules.yml:ro
+      - prometheus:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+    depends_on: [app, alertmanager]
+    restart: unless-stopped
+
+  alertmanager:
+    image: prom/alertmanager:v0.28.1
+    command: [--config.file=/etc/alertmanager/alertmanager.yml, --storage.path=/alertmanager]
+    volumes:
+      - ./monitoring/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - alertmanager:/alertmanager
+    secrets:
+      - slack_webhook
+    ports:
+      - "127.0.0.1:9093:9093"
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana-oss:11.6.0
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-change-me}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana:/var/lib/grafana
+    ports:
+      - "3000:3000"
+    depends_on: [prometheus]
+    restart: unless-stopped
+
+  mock:
+    profiles: [mock]
+    build: .
+    image: nvda-app:local
+    command: [python, -m, src.mock_server, --csv, /data/nvda.csv, --events, "40", --auto, "20",
+              --port, "9000", --token, mock-token, --session, mock-01]
+    volumes:
+      - ./data:/data:ro
+    ports:
+      - "127.0.0.1:9000:9000"
+
+  mlflow:
+    profiles: [mlflow]
+    image: ghcr.io/mlflow/mlflow:v3.1.0
+    command: [mlflow, ui, --backend-store-uri, file:/mlruns, --host, 0.0.0.0, --port, "5000"]
+    environment:
+      MLFLOW_ALLOW_FILE_STORE: "true"
+    volumes:
+      - mlruns:/mlruns:ro
+    ports:
+      - "127.0.0.1:5000:5000"
+
+secrets:
+  slack_webhook:
+    environment: SLACK_WEBHOOK_URL
+
+volumes:
+  evidence:
+  models:
+  mlruns:
+  prometheus:
+  alertmanager:
+  grafana:

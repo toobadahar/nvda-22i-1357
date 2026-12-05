@@ -248,3 +248,12 @@ def test_polling_continues_while_training(tmp_path):
     assert set(h.market.predictions) == {"evt-0001", "evt-0002"}
     release.set()
     h.agent.retrain_thread.join(5)
+
+
+def test_mock_extension_continues_after_history():
+    from src.data import validate_bars
+    from src.mock_server import extend
+    bars = synthetic_bars(300)
+    ext = extend(bars, 10)
+    assert len(ext) == 310 and ext[300]["date"] > bars[-1]["date"]
+    assert validate_bars(ext).ok

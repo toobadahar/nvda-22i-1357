@@ -1,6 +1,7 @@
 """Mock of the instructor market API (README contract v1/v2) for development only.
 
-Replays the tail of a local CSV. Scenarios are keyed by event number (1-based):
+Replays the tail of a local CSV (the CLI first extends it with synthetic future sessions).
+Scenarios are keyed by event number (1-based):
   malformed  -> the newly released bar has close=null (next event shows it repaired)
   e503 / e429 -> the next prediction POST fails once with 503 / 429 (Retry-After: 1)
   stale      -> the event is CLOSED before the agent can submit (expect 409)
@@ -110,6 +111,26 @@ class MockMarket:
                 "poll_seconds": self.poll_s, "evidence_deadline_utc": None}
 
 
+def extend(bars: list[dict], n: int, seed: int = 0) -> list[dict]:
+    """Append n synthetic future sessions (bootstrapped historical returns, business days),
+    so a model trained on the full CSV is not ahead of the replay dates."""
+    import random
+    from datetime import date
+    rng = random.Random(seed)
+    rets = [math.log(b["close"] / a["close"]) for a, b in zip(bars, bars[1:], strict=False)]
+    vols = [b["volume"] for b in bars[-250:]]
+    out, d = list(bars), date.fromisoformat(bars[-1]["date"])
+    for _ in range(n):
+        d += timedelta(days=3 if d.weekday() == 4 else 1)
+        prev = out[-1]["close"]
+        close = prev * math.exp(rng.choice(rets))
+        o = prev * (1 + rng.gauss(0, 0.003))
+        out.append({"date": d.isoformat(), "open": round(o, 4), "high": round(max(o, close) * 1.01, 4),
+                    "low": round(min(o, close) * 0.99, 4), "close": round(close, 4),
+                    "volume": int(rng.choice(vols))})
+    return out
+
+
 def create_app(m: MockMarket) -> FastAPI:
     app = FastAPI(title="mock market")
 
@@ -217,7 +238,8 @@ if __name__ == "__main__":
     ap.add_argument("--port", type=int, default=9000)
     ap.add_argument("--auto", type=float, default=15, help="seconds each event stays OPEN (0 = manual)")
     a = ap.parse_args()
-    market = MockMarket(validate_bars(load_csv(a.csv)).valid, a.events, parse_scenarios(a.scenarios),
+    history = validate_bars(load_csv(a.csv)).valid
+    market = MockMarket(extend(history, a.events + 1), a.events, parse_scenarios(a.scenarios),
                         a.session, a.token, window_s=int(a.auto or 90))
     if a.auto:
         threading.Thread(target=auto_advance, args=(market, a.auto), daemon=True).start()

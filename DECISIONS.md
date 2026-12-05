@@ -92,3 +92,15 @@ labelled rows -> TRAIN BLOCKED, pending flag stays set, retried automatically on
 holdout check: on the last 60 labelled rows the candidate (refit before the holdout) must not be worse
 than the incumbent + 0.002 Brier. The incumbent may have trained on those rows, so the test is
 conservative. Pass -> atomic promote + reload; fail -> REJECT, incumbent keeps serving.
+
+## D18 — Deployment and monitoring
+compose.yaml: app (port 8000), prometheus (9090), alertmanager (9093), grafana (3000), named volumes
+for evidence, models, mlruns, prometheus, alertmanager, grafana; ./data mounted read-only. Same
+`docker compose up --build -d` for offline and replay; only .env changes. On first start the image's
+committed models are copied into the empty models volume. Prometheus/Alertmanager bind to 127.0.0.1
+(reach them on a cloud VM through an SSH tunnel); only the API and password-protected Grafana are public.
+Slack: the webhook lives only in .env and reaches Alertmanager as a Docker secret file
+(slack_api_url via api_url_file), so it is never in Git, configs, logs or dashboards.
+Alert rules: drift detected, data validation failures in 15 min, >2 submission failures in 15 min,
+service down 1 min. Optional profiles: `mock` (local mock market that continues after the CSV with
+synthetic sessions) and `mlflow` (MLflow UI).

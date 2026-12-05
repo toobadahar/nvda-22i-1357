@@ -1,0 +1,16 @@
+# The Slack webhook is never in this file: it is read from a Docker secret built from
+# SLACK_WEBHOOK_URL in the private .env (see compose.yaml).
+route:
+  receiver: slack
+  group_by: [alertname]
+  group_wait: 10s
+  group_interval: 1m
+  repeat_interval: 1h
+
+receivers:
+  - name: slack
+    slack_configs:
+      - api_url_file: /run/secrets/slack_webhook
+        send_resolved: true
+        title: '[{{ .Status | toUpper }}] {{ .CommonLabels.alertname }}'
+        text: '{{ range .Alerts }}{{ .Annotations.summary }} (severity={{ .Labels.severity }}){{ "\n" }}{{ end }}'
