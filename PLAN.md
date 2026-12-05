@@ -32,3 +32,5 @@ marks taken early (CI, DVC), polish last.
 
 ## Plan evolution
 - Stage 1 done: scaffold, 9 tests passing.
+- Stages re-ordered to the detailed S2-S10 prompt list (data+DVC, ML, MLflow, API, agent, drift, Docker/monitoring, CI last).
+- Stage 2 code done: validation, quarantine, labels, canonical hash, history store; 32 tests.

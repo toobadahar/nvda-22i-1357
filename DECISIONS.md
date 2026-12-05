@@ -25,3 +25,16 @@ and the raw snapshot archived. Features, training and drift statistics use only 
 bars. If a snapshot is invalid, DRIFT_CHECK records SKIPPED_INVALID_DATA and no retrain
 is triggered. Training has its own data gate (minimum valid rows, no duplicates, labels
 never beyond as_of). A test feeds malformed bars and asserts no drift alert.
+
+## D7 — Labels never skip a quarantined session
+A row is labelled only if it and the immediately following received session are both
+valid; using the session after a bad one would create the wrong target.
+
+## D8 — Duplicate dates quarantine every copy
+We do not guess which duplicate is correct; the date is excluded until a later snapshot
+repairs it. History store writes are atomic (temp file + rename).
+
+## D9 — Development dataset
+Instructor workbook all_stocks_5yr.xlsx filtered to NVDA by scripts/extract_nvda.py
+(selection only, no value changes): 1259 rows 2013-02-08..2018-02-07, 0 quarantined,
+UP fraction 0.5405 (report: evidence/data_quality_report.json).

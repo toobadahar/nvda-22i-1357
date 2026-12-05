@@ -21,7 +21,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest==9.2.0"]
-ops = ["dvc==3.67.1"]
+ops = ["dvc==3.67.1", "openpyxl==3.1.5"]
 
 [tool.setuptools.packages.find]
 include = ["src*"]

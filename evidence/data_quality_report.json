@@ -1,0 +1,12 @@
+{
+  "rows_received": 1259,
+  "rows_valid": 1259,
+  "rows_quarantined": 0,
+  "reasons": {},
+  "quarantined_dates": [],
+  "first_date": "2013-02-08",
+  "last_date": "2018-02-07",
+  "labelled_rows": 1258,
+  "up_fraction": 0.5405,
+  "data_sha256": "6037638e0fd9636d2809a520d7210c8c74c55f47d76f0d87f249b85ff44acbd8"
+}
