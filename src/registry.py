@@ -78,7 +78,7 @@ class Registry:
         m = self.manifest(version)
         if not m:
             return None
-        path = Path(m["model_path"])
+        path = self.root / version / "model.joblib"  # relative to the registry: survives moves
         if not path.exists() or sha256_file(path) != m["model_sha256"]:
             return None
         return joblib.load(path), m

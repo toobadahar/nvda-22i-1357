@@ -77,7 +77,7 @@ def walk_forward(ds: pd.DataFrame, labels: list[dict], kind: str = "logreg") -> 
         est = fit(train, kind)
         block = ds.iloc[start:start + policy.WALK_FORWARD_STEP]
         p_raw = est.predict_proba(block[FEATURES])[:, 1]
-        for (d, row), p in zip(block.iterrows(), p_raw):
+        for (d, row), p in zip(block.iterrows(), p_raw, strict=True):
             rows.append({"date": d, "label": int(row["label"]), "p_raw": float(p),
                          "baseline": baseline_at(labels, d)})
     return pd.DataFrame(rows, columns=["date", "label", "p_raw", "baseline"])

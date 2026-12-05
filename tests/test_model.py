@@ -1,6 +1,5 @@
 import numpy as np
 import pandas as pd
-import pytest
 
 from src import policy
 from src.features import FEATURES, baseline_at, build_dataset, feature_frame
@@ -14,7 +13,7 @@ def synthetic_bars(n=450, seed=0):
     dates = pd.bdate_range("2015-01-02", periods=n).strftime("%Y-%m-%d")
     close = 100 * np.exp(np.cumsum(rng.normal(0.0005, 0.02, n)))
     bars = []
-    for d, c in zip(dates, close):
+    for d, c in zip(dates, close, strict=True):
         o = c * (1 + rng.normal(0, 0.005))
         bars.append({"date": d, "open": round(float(o), 4),
                      "high": round(float(max(o, c) * 1.01), 4),
@@ -93,6 +92,12 @@ def test_registry_promote_reload_fallback_and_rollback(tmp_path):
     (tmp_path / "nvda-v2" / "model.joblib").write_bytes(b"corrupt")
     model, manifest = Registry(tmp_path).load_serving()
     assert model == {"w": 1}  # falls back to previous
+
+    moved = tmp_path.parent / "moved_registry"
+    tmp_path.rename(moved)  # e.g. copied into a container at another path
+    assert Registry(moved).load_serving()[0] == {"w": 1}
+    reloaded = Registry(moved)
+    tmp_path = moved
 
     reloaded.rollback("manual test")
     assert Registry(tmp_path).index["serving"] == "nvda-v1"

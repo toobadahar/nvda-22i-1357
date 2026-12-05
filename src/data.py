@@ -9,6 +9,7 @@ import json
 import math
 import sys
 from dataclasses import dataclass, field
+from itertools import pairwise
 from datetime import date as Date
 from pathlib import Path
 
@@ -138,7 +139,7 @@ def make_labels(result: ValidationResult) -> list[dict]:
     valid = {b["date"]: b for b in result.valid}
     dates = sorted(set(valid) | result.bad_dates)
     rows = []
-    for d, nxt in zip(dates, dates[1:]):
+    for d, nxt in pairwise(dates):
         if d in valid and nxt in valid:
             rows.append({"date": d, "next_date": nxt,
                          "label": int(valid[nxt]["close"] > valid[d]["close"])})
