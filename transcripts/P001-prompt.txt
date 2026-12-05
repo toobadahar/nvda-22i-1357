@@ -1,0 +1,98 @@
+You are my senior MLOps pair-programmer. I have 180 minutes to build the lab in the attached
+README.md ("NVDA Market Intelligence"). Read it fully first and treat its contracts as the spec.
+
+CORE GOAL: a self-operating service (Docker Compose), not a notebook. Offline mode uses the local CSV;
+replay mode polls an instructor API, submits one idempotent prediction per OPEN event, sends evidence,
+detects drift, auto-retrains behind a quality gate, and keeps serving through failures. Source and
+thresholds are frozen at submission.
+
+MY ENVIRONMENT: Windows 11 + WSL2 Ubuntu, Python 3.12 venv, Docker Desktop, 8-16 GB RAM, slow internet.
+So: CPU-only, no torch/tensorflow, pinned versions, python:3.12-slim, small dependencies.
+
+NON-NEGOTIABLE CONTRACT RULES (implement exactly; test each):
+- label = 1 iff next valid close > current close (ties = 0). direction = UP iff probability_up > 0.5.
+- trained_through = latest date of any observation used in fitting INCLUDING labels, never > as_of.
+- data_sha256 = sha256 of json.dumps(bars_sorted_by_date, sort_keys=True, separators=(',',':'),
+  ensure_ascii=False, allow_nan=False) over the RECEIVED bars; model_sha256 = sha256 of the model file.
+  If serialization fails, data_sha256 may be null only for INVALID_DATA abstentions.
+- Latest snapshot is authoritative for the dates it covers; never blindly append. Keep the raw received
+  snapshot; quarantine invalid bars; malformed data is a data-quality failure, NOT drift.
+- Persist the exact envelope BEFORE POST; retry the identical payload on transport/429/503 (honour
+  Retry-After) within the deadline; 401/403 = config error, 422 = contract error, 409 = closed/conflict:
+  log, do not blind-retry. Never mark accepted without a receipt. Never send MISSED.
+- Use server-provided next_session and event_id; verify session_id/event_id/as_of match across
+  /v1/session and /v1/bars, else discard and re-poll. One decision per event, even across restarts.
+- Abstain (reason_code INVALID_DATA / INSUFFICIENT_DATA / MODEL_UNAVAILABLE / DRIFT_UNSAFE) only when
+  truly unsafe: abstentions score the worst Brier loss. Prefer predicting with the incumbent or a
+  base-rate fallback while retraining.
+- Every new actionable drift alert auto-triggers retraining; insufficient labeled data => record a
+  blocked attempt and resume automatically; candidate must pass fixed gate criteria to become the
+  actual serving model; failing candidates never replace it; keep fallback and provenance.
+- Evidence: agent_events.jsonl, predictions.jsonl, agent_receipts.jsonl (schemas in README). POST
+  /v1/agent-events for DRIFT_CHECK on every event plus failures/alerts/retrain/quality/promote/reject.
+  Evidence upload is asynchronous with a persisted outbox and must never delay a prediction.
+- Required Prometheus metrics with exact names; endpoints /health /ready /prediction/latest /metrics
+  /agent/status on port 8000. Env vars exactly as in README; thresholds are constants in src/policy.py
+  (NOT env). No secrets in Git, logs, traces or dashboards.
+
+MY DESIGN DIRECTION (challenge it if you see a flaw):
+- Scoring is Brier vs a base-rate baseline, and next-day direction is near-random, so use few features
+  (lagged log returns, rolling volatility, log-volume z-score, intraday range), regularised logistic
+  regression, calibrated/shrunk probabilities, expanding-window walk-forward evaluation.
+- Drift: a documented statistic (e.g. PSI/KS on returns, volatility, log-volume vs a reference
+  window) with minimum sample sizes, plus performance drift (rolling Brier vs baseline on matured
+  labels). Justify thresholds in DECISIONS.md.
+- Build a mock market server from the documented contract with scenarios: clean, malformed bar,
+  repaired earlier bar, volatility/volume shift, 503, 429, 409, restart mid-event.
+
+WORKING AGREEMENT:
+- We work in stages; I will send one stage at a time. Do ONLY that stage.
+- Tests first or alongside. Keep code small, readable, no speculative abstractions, no placeholder TODOs.
+- For each stage reply with: (1) brief design note and any decision for DECISIONS.md, (2) full file
+  contents with paths, (3) exact commands to run and the expected output, (4) a conventional commit
+  message. If something in the README is ambiguous, state your assumption and continue, and ask only
+  if blocked.
+- When I paste errors, diagnose the root cause before changing code.
+
+Acknowledge in 5 lines: the core of the task, the top 3 risks, and the repo layout you propose.
+Do not write code yet. GNU nano 7.2                      transcripts/P001-prompt.txt *
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+File Name to Write: transcripts/P001-prompt.txt
+^G Help                M-D DOS Format         M-A Append             M-B Backup File
+^C Cancel              M-M Mac Format         M-P Prepend            ^T Browse
