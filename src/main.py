@@ -7,13 +7,12 @@ replay:  starts the polling agent automatically in a background thread.
 import os
 import shutil
 import sys
-import threading
 from pathlib import Path
 
-import httpx
 import uvicorn
 
 from src.api import create_app
+from src.console import AgentController, add_console
 from src.config import ConfigError, load_settings
 from src.registry import Registry
 from src.serving import ServingState
@@ -39,13 +38,12 @@ def main() -> None:
         run(settings.dataset_path, models_path, settings.evidence_path)
         state.reload()
     state.update(state="IDLE")
+    controller = AgentController(settings, state)
     if settings.is_replay:
-        from src.agent import Agent
-        http = httpx.Client(base_url=settings.market_api_url, timeout=10)
-        agent = Agent(settings, state, http)
-        threading.Thread(target=agent.run_forever, args=(threading.Event(),), daemon=True,
-                         name="agent").start()
-    uvicorn.run(create_app(settings, state), host="0.0.0.0", port=8000, log_level="info")
+        controller.start(settings)                # automatic: no manual click needed
+    app = create_app(settings, state)
+    add_console(app, controller)
+    uvicorn.run(app, host="0.0.0.0", port=8000, log_level="info")
 
 
 if __name__ == "__main__":

@@ -101,7 +101,7 @@ def test_crash_after_persist_resubmits_identical_payload(tmp_path):
     h.agent.submit = crash
     with pytest.raises(RuntimeError):
         h.agent.step()
-    stored = json.loads((h.agent.ev / "state" / "decisions.json").read_text())["evt-0001"]
+    stored = json.loads((h.agent.state_dir / "decisions.json").read_text())["evt-0001"]
     assert stored["status"] == "PENDING" and not h.market.posts
     h.new_agent().step()                             # restart
     assert h.market.posts == [stored["envelope"]]

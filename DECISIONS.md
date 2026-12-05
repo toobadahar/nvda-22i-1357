@@ -122,3 +122,13 @@ corrupted model are covered by tests (tests/test_agent.py, tests/test_model.py).
 5. Compose mock replayed CSV dates earlier than the seed model's trained_through, which would force
    MODEL_UNAVAILABLE abstentions; the mock now continues after the CSV with synthetic sessions.
 6. WSL could not see Docker until Docker Desktop's WSL integration was enabled for Ubuntu.
+
+## D20 — Operator console (Connect window)
+`GET /` shows live status (latest prediction, agent state, model, drift, receipt) and a "Connect"
+window to point the agent at a market API URL/session/token. The agent still starts automatically
+from .env, so no click is required for replay. The URL is probed with GET /v1/session (token and
+session must match) before switching, and the token is never returned, logged or stored on disk
+(an override lasts until restart; .env is the durable configuration). By choice the window needs no
+password; CONSOLE_PASSWORD can be set in .env to require one (5 wrong attempts -> 60 s lockout).
+Accepted risk: anyone with the link can repoint the agent to another working API; on plain HTTP the
+token travels unencrypted. Agent state is namespaced per session so event ids never collide.

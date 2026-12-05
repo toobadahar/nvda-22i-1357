@@ -88,8 +88,8 @@ class MarketClient:
 class Outbox:
     """Persisted queue of central evidence envelopes, flushed by a background thread."""
 
-    def __init__(self, evidence: Path, client: MarketClient | None):
-        self.store = JsonStore(evidence / "state" / "outbox.json", [])
+    def __init__(self, evidence: Path, client: MarketClient | None, state_dir: Path):
+        self.store = JsonStore(state_dir / "outbox.json", [])
         self.receipts = evidence / "agent_receipts.jsonl"
         self.client = client
         self.lock = threading.Lock()
@@ -140,13 +140,16 @@ class Agent:
         self.state = state
         self.ev = Path(settings.evidence_path)
         self.client = MarketClient(http, settings.market_api_token)
-        self.outbox = Outbox(self.ev, self.client)
-        self.decisions = JsonStore(self.ev / "state" / "decisions.json", {})
-        self.meta = JsonStore(self.ev / "state" / "agent.json",
+        # per-session state: event ids from different sessions never collide
+        safe = "".join(c if c.isalnum() or c in "-_." else "_" for c in settings.session_id) or "default"
+        self.state_dir = self.ev / "state" / safe
+        self.outbox = Outbox(self.ev, self.client, self.state_dir)
+        self.decisions = JsonStore(self.state_dir / "decisions.json", {})
+        self.meta = JsonStore(self.state_dir / "agent.json",
                               {"drift_active": False, "pending_retrain": False, "evidence_seq": 0,
                                "warmed": False})
-        self.perf = JsonStore(self.ev / "state" / "perf.json", {})
-        self.history = HistoryStore(self.ev / "state" / "history.json")
+        self.perf = JsonStore(self.state_dir / "perf.json", {})
+        self.history = HistoryStore(self.state_dir / "history.json")
         self.trainer = trainer or default_trainer(state.models_path, settings.evidence_path)
         self.sleep = sleep
         self.background_retrain = background_retrain

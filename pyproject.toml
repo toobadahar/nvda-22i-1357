@@ -38,3 +38,6 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/console.py" = ["E501"]  # embedded HTML page
