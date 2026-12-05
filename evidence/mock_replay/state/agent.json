@@ -1,0 +1,8 @@
+{
+ "drift_active": true,
+ "pending_retrain": false,
+ "evidence_seq": 201,
+ "warmed": true,
+ "trigger_evidence_id": "evt-0024-drift_check-00114",
+ "finished": true
+}

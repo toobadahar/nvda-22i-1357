@@ -1,0 +1,1094 @@
+{
+ "evt-0001": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0001",
+   "symbol": "NVDA",
+   "as_of": "2017-12-08",
+   "target_date": "2017-12-11",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.572692,
+   "model_version": "nvda-v1",
+   "model_sha256": "7ec7600f484a1cf97c830c69d92b3d65c986c04421da89f692b746d182260f45",
+   "trained_through": "2017-12-07",
+   "data_sha256": "de933cee260f12a1bc81f3ff58d39f7c26277950bb8e1d272d755be0e81936ef",
+   "drift_detected": false,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "e22e0012e43f4e81a28b9fa2270c5eaa",
+   "accepted_at": "2026-12-05T07:23:28Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:27Z"
+ },
+ "evt-0002": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0002",
+   "symbol": "NVDA",
+   "as_of": "2017-12-11",
+   "target_date": "2017-12-12",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.566379,
+   "model_version": "nvda-v1",
+   "model_sha256": "7ec7600f484a1cf97c830c69d92b3d65c986c04421da89f692b746d182260f45",
+   "trained_through": "2017-12-07",
+   "data_sha256": "925216ebb300fa25bc3917983c6c3595829a320a6cd47a53262c8d954aff80b3",
+   "drift_detected": false,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "59d2f89007e74487bfa217e9bc6e0371",
+   "accepted_at": "2026-12-05T07:23:28Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:28Z"
+ },
+ "evt-0003": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0003",
+   "symbol": "NVDA",
+   "as_of": "2017-12-12",
+   "target_date": "2017-12-13",
+   "status": "ABSTAINED",
+   "direction": null,
+   "probability_up": null,
+   "model_version": "nvda-v1",
+   "model_sha256": "7ec7600f484a1cf97c830c69d92b3d65c986c04421da89f692b746d182260f45",
+   "trained_through": "2017-12-07",
+   "data_sha256": "8895224e29d8a0358fff740c9d377f4f64c5e4ee886b005dfe986ee70b02009c",
+   "drift_detected": false,
+   "reason_code": "INVALID_DATA"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "f976223da7df4af9874cdd29b7bf8c9a",
+   "accepted_at": "2026-12-05T07:23:28Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:28Z"
+ },
+ "evt-0004": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0004",
+   "symbol": "NVDA",
+   "as_of": "2017-12-13",
+   "target_date": "2017-12-14",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.568627,
+   "model_version": "nvda-v1",
+   "model_sha256": "7ec7600f484a1cf97c830c69d92b3d65c986c04421da89f692b746d182260f45",
+   "trained_through": "2017-12-07",
+   "data_sha256": "082d415171b6330be1383d9e551804764fc6b1bb710ccad0db449c1d76c534fa",
+   "drift_detected": false,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "0025a9c78cbe462f95635b308659b6a8",
+   "accepted_at": "2026-12-05T07:23:28Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:28Z"
+ },
+ "evt-0005": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0005",
+   "symbol": "NVDA",
+   "as_of": "2017-12-14",
+   "target_date": "2017-12-15",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.559931,
+   "model_version": "nvda-v1",
+   "model_sha256": "7ec7600f484a1cf97c830c69d92b3d65c986c04421da89f692b746d182260f45",
+   "trained_through": "2017-12-07",
+   "data_sha256": "24caa7b6631dcd1234f9dee36d97a861bfb4c31d173b339958ca8a9be47d1bc6",
+   "drift_detected": false,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "a41ab0a64c454e1385839f4638dd651d",
+   "accepted_at": "2026-12-05T07:23:28Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:28Z"
+ },
+ "evt-0006": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0006",
+   "symbol": "NVDA",
+   "as_of": "2017-12-15",
+   "target_date": "2017-12-18",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.581973,
+   "model_version": "nvda-v1",
+   "model_sha256": "7ec7600f484a1cf97c830c69d92b3d65c986c04421da89f692b746d182260f45",
+   "trained_through": "2017-12-07",
+   "data_sha256": "a20b3fb9975334ade9111b9ad3b2c48c8b82ae1e0deaf9632e30971ce34d3857",
+   "drift_detected": false,
+   "reason_code": "OK"
+  },
+  "attempts": 2,
+  "receipt": {
+   "receipt_id": "9a3097b7f6d14a5792e29ce1e6d71b8c",
+   "accepted_at": "2026-12-05T07:23:28Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:28Z"
+ },
+ "evt-0007": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0007",
+   "symbol": "NVDA",
+   "as_of": "2017-12-18",
+   "target_date": "2017-12-19",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.589971,
+   "model_version": "nvda-v1",
+   "model_sha256": "7ec7600f484a1cf97c830c69d92b3d65c986c04421da89f692b746d182260f45",
+   "trained_through": "2017-12-07",
+   "data_sha256": "fc4917d3bcb5f1a27d9f0a99956f40b63498f9185980c1718a0e4c81ef4380a3",
+   "drift_detected": false,
+   "reason_code": "OK"
+  },
+  "attempts": 2,
+  "receipt": {
+   "receipt_id": "f4507cbcaeb0493092f057fa8c66665d",
+   "accepted_at": "2026-12-05T07:23:28Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:28Z"
+ },
+ "evt-0008": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0008",
+   "symbol": "NVDA",
+   "as_of": "2017-12-19",
+   "target_date": "2017-12-20",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.582547,
+   "model_version": "nvda-v1",
+   "model_sha256": "7ec7600f484a1cf97c830c69d92b3d65c986c04421da89f692b746d182260f45",
+   "trained_through": "2017-12-07",
+   "data_sha256": "ac1947a4f3996af46de6f644e89912040cf4d0722c32894dbf09812c516c2c6b",
+   "drift_detected": false,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "803dc649133a4738b96fd5d8bacaeba1",
+   "accepted_at": "2026-12-05T07:23:28Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:28Z"
+ },
+ "evt-0010": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0010",
+   "symbol": "NVDA",
+   "as_of": "2017-12-21",
+   "target_date": "2017-12-22",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.563795,
+   "model_version": "nvda-v1",
+   "model_sha256": "7ec7600f484a1cf97c830c69d92b3d65c986c04421da89f692b746d182260f45",
+   "trained_through": "2017-12-07",
+   "data_sha256": "70c6d83933cdfbf9c87f80feffcf7a692c069fe8979bcbf5ca079fb6df77e5e5",
+   "drift_detected": false,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "580400400be94121ae624d991df6fc3f",
+   "accepted_at": "2026-12-05T07:23:28Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:28Z"
+ },
+ "evt-0011": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0011",
+   "symbol": "NVDA",
+   "as_of": "2017-12-22",
+   "target_date": "2017-12-26",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.568708,
+   "model_version": "nvda-v1",
+   "model_sha256": "7ec7600f484a1cf97c830c69d92b3d65c986c04421da89f692b746d182260f45",
+   "trained_through": "2017-12-07",
+   "data_sha256": "a677bb964a8b8e885d213f3cd7f1d9569a87ea31548f45765c3bc203e0cf86a9",
+   "drift_detected": false,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "48fb072c533240f686bc52a86b82b747",
+   "accepted_at": "2026-12-05T07:23:28Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:28Z"
+ },
+ "evt-0012": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0012",
+   "symbol": "NVDA",
+   "as_of": "2017-12-26",
+   "target_date": "2017-12-27",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.561421,
+   "model_version": "nvda-v1",
+   "model_sha256": "7ec7600f484a1cf97c830c69d92b3d65c986c04421da89f692b746d182260f45",
+   "trained_through": "2017-12-07",
+   "data_sha256": "18bc48aa2c6159b5480af0c48935f23c968f0b13933df153df18e34a4daed1a4",
+   "drift_detected": false,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "bc6aa78cc75343bbb98795121ed8e858",
+   "accepted_at": "2026-12-05T07:23:28Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:28Z"
+ },
+ "evt-0013": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0013",
+   "symbol": "NVDA",
+   "as_of": "2017-12-27",
+   "target_date": "2017-12-28",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.557783,
+   "model_version": "nvda-v1",
+   "model_sha256": "7ec7600f484a1cf97c830c69d92b3d65c986c04421da89f692b746d182260f45",
+   "trained_through": "2017-12-07",
+   "data_sha256": "da2139fcc3aca00e21b72f015eaba3ef770bec08043e9c65ae16f435eafebfa6",
+   "drift_detected": false,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "d6619b2412ad48bbaac5db967bf95be1",
+   "accepted_at": "2026-12-05T07:23:28Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:28Z"
+ },
+ "evt-0014": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0014",
+   "symbol": "NVDA",
+   "as_of": "2017-12-28",
+   "target_date": "2017-12-29",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.535851,
+   "model_version": "nvda-v1",
+   "model_sha256": "7ec7600f484a1cf97c830c69d92b3d65c986c04421da89f692b746d182260f45",
+   "trained_through": "2017-12-07",
+   "data_sha256": "b53c64aa6cc0c69218e5a1080f833eed175570c291de007b41edf8a22d45732a",
+   "drift_detected": false,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "259bf1d281d74dea99fd889e5fbc4de0",
+   "accepted_at": "2026-12-05T07:23:28Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:28Z"
+ },
+ "evt-0015": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0015",
+   "symbol": "NVDA",
+   "as_of": "2017-12-29",
+   "target_date": "2018-01-02",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.565564,
+   "model_version": "nvda-v1",
+   "model_sha256": "7ec7600f484a1cf97c830c69d92b3d65c986c04421da89f692b746d182260f45",
+   "trained_through": "2017-12-07",
+   "data_sha256": "0628c88ead9f835c5384d9aa5fbc01440e7832ab8b67d2aebb0465012dee0755",
+   "drift_detected": false,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "c534de63400b4b988f998b018689e134",
+   "accepted_at": "2026-12-05T07:23:29Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:29Z"
+ },
+ "evt-0016": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0016",
+   "symbol": "NVDA",
+   "as_of": "2018-01-02",
+   "target_date": "2018-01-03",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.538955,
+   "model_version": "nvda-v1",
+   "model_sha256": "7ec7600f484a1cf97c830c69d92b3d65c986c04421da89f692b746d182260f45",
+   "trained_through": "2017-12-07",
+   "data_sha256": "60ee512bfc6e4c4df6cace362e16d08b96a6be5c453c5673771cf4b1dc0843ed",
+   "drift_detected": false,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "5311c9bbcfa34d85b918c24e8b1ab336",
+   "accepted_at": "2026-12-05T07:23:29Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:29Z"
+ },
+ "evt-0017": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0017",
+   "symbol": "NVDA",
+   "as_of": "2018-01-03",
+   "target_date": "2018-01-04",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.620347,
+   "model_version": "nvda-v1",
+   "model_sha256": "7ec7600f484a1cf97c830c69d92b3d65c986c04421da89f692b746d182260f45",
+   "trained_through": "2017-12-07",
+   "data_sha256": "cc0ef1d705636bbdbdf715668b0d21115f0e1d3d71d205660c8ce6a320d0d206",
+   "drift_detected": false,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "b04028f5fe224c98b5fe81ae926cafc1",
+   "accepted_at": "2026-12-05T07:23:29Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:29Z"
+ },
+ "evt-0018": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0018",
+   "symbol": "NVDA",
+   "as_of": "2018-01-04",
+   "target_date": "2018-01-05",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.654004,
+   "model_version": "nvda-v1",
+   "model_sha256": "7ec7600f484a1cf97c830c69d92b3d65c986c04421da89f692b746d182260f45",
+   "trained_through": "2017-12-07",
+   "data_sha256": "a9538482b79aa62928164ef36354e9be7c3421569af528b4f803069f5c3809e2",
+   "drift_detected": false,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "48cc87acd589490d94d1c44603c6d5cb",
+   "accepted_at": "2026-12-05T07:23:29Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:29Z"
+ },
+ "evt-0019": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0019",
+   "symbol": "NVDA",
+   "as_of": "2018-01-05",
+   "target_date": "2018-01-08",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.605728,
+   "model_version": "nvda-v1",
+   "model_sha256": "7ec7600f484a1cf97c830c69d92b3d65c986c04421da89f692b746d182260f45",
+   "trained_through": "2017-12-07",
+   "data_sha256": "c180ac6fd9db84ccb9572a3de1abb59cc6a57a758fefbacf528ae4c585aa4422",
+   "drift_detected": false,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "aaa570f8ef604ceba1a6fd1cf6308ddb",
+   "accepted_at": "2026-12-05T07:23:29Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:29Z"
+ },
+ "evt-0020": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0020",
+   "symbol": "NVDA",
+   "as_of": "2018-01-08",
+   "target_date": "2018-01-09",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.602257,
+   "model_version": "nvda-v1",
+   "model_sha256": "7ec7600f484a1cf97c830c69d92b3d65c986c04421da89f692b746d182260f45",
+   "trained_through": "2017-12-07",
+   "data_sha256": "6c6f49e168af26e72c575325dc66734509ab41be16911ca256bd44b669d37a4d",
+   "drift_detected": false,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "d0dc1beade1442d99a2c747f36e2e316",
+   "accepted_at": "2026-12-05T07:23:29Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:29Z"
+ },
+ "evt-0021": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0021",
+   "symbol": "NVDA",
+   "as_of": "2018-01-09",
+   "target_date": "2018-01-10",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.62365,
+   "model_version": "nvda-v1",
+   "model_sha256": "7ec7600f484a1cf97c830c69d92b3d65c986c04421da89f692b746d182260f45",
+   "trained_through": "2017-12-07",
+   "data_sha256": "d21d6903dd91d54451927405e2ae17a741f4d056b0d4bbb76e7ff73742f39777",
+   "drift_detected": false,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "3f814fa8eb024c24844550ece85edfad",
+   "accepted_at": "2026-12-05T07:23:29Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:29Z"
+ },
+ "evt-0022": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0022",
+   "symbol": "NVDA",
+   "as_of": "2018-01-10",
+   "target_date": "2018-01-11",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.604341,
+   "model_version": "nvda-v1",
+   "model_sha256": "7ec7600f484a1cf97c830c69d92b3d65c986c04421da89f692b746d182260f45",
+   "trained_through": "2017-12-07",
+   "data_sha256": "87233a56091cd4d91621240b3fe0e858b56d150c97cce3d6e5afefb320e098ba",
+   "drift_detected": false,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "b6f30a0672a044e4a7ce5008bcd88e65",
+   "accepted_at": "2026-12-05T07:23:29Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:29Z"
+ },
+ "evt-0023": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0023",
+   "symbol": "NVDA",
+   "as_of": "2018-01-11",
+   "target_date": "2018-01-12",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.592611,
+   "model_version": "nvda-v1",
+   "model_sha256": "7ec7600f484a1cf97c830c69d92b3d65c986c04421da89f692b746d182260f45",
+   "trained_through": "2017-12-07",
+   "data_sha256": "dc0c8302c3078f90935297e10021146f8ca8ac3ca9a56085ba219737116351cf",
+   "drift_detected": false,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "dd6ab03de3a14aa89320f45a206ac7ca",
+   "accepted_at": "2026-12-05T07:23:29Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:29Z"
+ },
+ "evt-0024": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0024",
+   "symbol": "NVDA",
+   "as_of": "2018-01-12",
+   "target_date": "2018-01-16",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.595027,
+   "model_version": "nvda-v1",
+   "model_sha256": "7ec7600f484a1cf97c830c69d92b3d65c986c04421da89f692b746d182260f45",
+   "trained_through": "2017-12-07",
+   "data_sha256": "a548126a37c21499901ca238a49d6b08207cfb148fd6dd0e9b0f87664107c410",
+   "drift_detected": true,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "a94086aed1ec4b019d9d11f53588e020",
+   "accepted_at": "2026-12-05T07:23:29Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:29Z"
+ },
+ "evt-0025": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0025",
+   "symbol": "NVDA",
+   "as_of": "2018-01-16",
+   "target_date": "2018-01-17",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.656323,
+   "model_version": "nvda-v2",
+   "model_sha256": "ef9d35e99956fae9594367e2e55b70e8ae58cb18bdb752f86275c4d7bf0e9b34",
+   "trained_through": "2018-01-12",
+   "data_sha256": "ac544d8e0e0890d4c884d6f1900a20d1f2002d165e19d82800b0ebc64a1cd9f0",
+   "drift_detected": true,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "df6a64a629ca4260b74a03fe18bf36ca",
+   "accepted_at": "2026-12-05T07:23:34Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:34Z"
+ },
+ "evt-0026": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0026",
+   "symbol": "NVDA",
+   "as_of": "2018-01-17",
+   "target_date": "2018-01-18",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.606068,
+   "model_version": "nvda-v2",
+   "model_sha256": "ef9d35e99956fae9594367e2e55b70e8ae58cb18bdb752f86275c4d7bf0e9b34",
+   "trained_through": "2018-01-12",
+   "data_sha256": "25ed6d3b58999fb9a62431c3937abbcad2f8c56999949cbc3ac2c16af1f0959b",
+   "drift_detected": true,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "55aa3adaaa2f4f4eb6a855aae9e7d63e",
+   "accepted_at": "2026-12-05T07:23:34Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:34Z"
+ },
+ "evt-0027": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0027",
+   "symbol": "NVDA",
+   "as_of": "2018-01-18",
+   "target_date": "2018-01-19",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.58423,
+   "model_version": "nvda-v2",
+   "model_sha256": "ef9d35e99956fae9594367e2e55b70e8ae58cb18bdb752f86275c4d7bf0e9b34",
+   "trained_through": "2018-01-12",
+   "data_sha256": "0ac4852f94fa811274bb286dde59b8efff0799481599e12de5425d6fdc404bd8",
+   "drift_detected": true,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "904f6089a9c048b2afae5dd9aee48dec",
+   "accepted_at": "2026-12-05T07:23:34Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:34Z"
+ },
+ "evt-0028": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0028",
+   "symbol": "NVDA",
+   "as_of": "2018-01-19",
+   "target_date": "2018-01-22",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.56142,
+   "model_version": "nvda-v2",
+   "model_sha256": "ef9d35e99956fae9594367e2e55b70e8ae58cb18bdb752f86275c4d7bf0e9b34",
+   "trained_through": "2018-01-12",
+   "data_sha256": "c9e15837fe112aaa68730233a55a9435a7f6cf1afe591fc61ae16e02cae1af0e",
+   "drift_detected": true,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "dd9386ebc7fe44769131be72bca2cc2a",
+   "accepted_at": "2026-12-05T07:23:34Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:34Z"
+ },
+ "evt-0029": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0029",
+   "symbol": "NVDA",
+   "as_of": "2018-01-22",
+   "target_date": "2018-01-23",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.59841,
+   "model_version": "nvda-v2",
+   "model_sha256": "ef9d35e99956fae9594367e2e55b70e8ae58cb18bdb752f86275c4d7bf0e9b34",
+   "trained_through": "2018-01-12",
+   "data_sha256": "a90d2e9f51bca9ab1a123319f72e4cecde354d63767c62b2d20a45f1ee4cbb90",
+   "drift_detected": true,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "4f50854d4ea8484dbcef4cec7fb1556b",
+   "accepted_at": "2026-12-05T07:23:35Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:35Z"
+ },
+ "evt-0030": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0030",
+   "symbol": "NVDA",
+   "as_of": "2018-01-23",
+   "target_date": "2018-01-24",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.584018,
+   "model_version": "nvda-v2",
+   "model_sha256": "ef9d35e99956fae9594367e2e55b70e8ae58cb18bdb752f86275c4d7bf0e9b34",
+   "trained_through": "2018-01-12",
+   "data_sha256": "05ace47a5c8b03adc05efe49c5a3a000e75b9db6073860bef439954fc9e436a7",
+   "drift_detected": true,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "5aca631cd2ea4056b5177731c6d77b6f",
+   "accepted_at": "2026-12-05T07:23:35Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:35Z"
+ },
+ "evt-0031": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0031",
+   "symbol": "NVDA",
+   "as_of": "2018-01-24",
+   "target_date": "2018-01-25",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.630156,
+   "model_version": "nvda-v2",
+   "model_sha256": "ef9d35e99956fae9594367e2e55b70e8ae58cb18bdb752f86275c4d7bf0e9b34",
+   "trained_through": "2018-01-12",
+   "data_sha256": "17d3d8113f75b5ab1c9084eb2cc935f304b218e1a8a48ac5444363c042664978",
+   "drift_detected": true,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "d8570655686e43968a0500221a8177bc",
+   "accepted_at": "2026-12-05T07:23:35Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:35Z"
+ },
+ "evt-0032": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0032",
+   "symbol": "NVDA",
+   "as_of": "2018-01-25",
+   "target_date": "2018-01-26",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.574116,
+   "model_version": "nvda-v2",
+   "model_sha256": "ef9d35e99956fae9594367e2e55b70e8ae58cb18bdb752f86275c4d7bf0e9b34",
+   "trained_through": "2018-01-12",
+   "data_sha256": "7c8dff9611b8771b5f58623e71460a603b218126ea3fbf12fc22f760db43ad44",
+   "drift_detected": true,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "5d0c9b06f784490f9ed417cbeef713a1",
+   "accepted_at": "2026-12-05T07:23:35Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:35Z"
+ },
+ "evt-0033": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0033",
+   "symbol": "NVDA",
+   "as_of": "2018-01-26",
+   "target_date": "2018-01-29",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.577466,
+   "model_version": "nvda-v2",
+   "model_sha256": "ef9d35e99956fae9594367e2e55b70e8ae58cb18bdb752f86275c4d7bf0e9b34",
+   "trained_through": "2018-01-12",
+   "data_sha256": "992a639fbbee7717938c403ede2b6b6e14e5b34757fc2d221ac25764ee7bc4d1",
+   "drift_detected": true,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "967741c7cf6641da94bd396eba471759",
+   "accepted_at": "2026-12-05T07:23:35Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:35Z"
+ },
+ "evt-0034": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0034",
+   "symbol": "NVDA",
+   "as_of": "2018-01-29",
+   "target_date": "2018-01-30",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.61148,
+   "model_version": "nvda-v2",
+   "model_sha256": "ef9d35e99956fae9594367e2e55b70e8ae58cb18bdb752f86275c4d7bf0e9b34",
+   "trained_through": "2018-01-12",
+   "data_sha256": "cf891362695d160f0db1229dd649c8a5a2abbe0daf3e5baf6d0d7ed7a1b003b8",
+   "drift_detected": true,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "3f65436e7e7140399dcf1538c8770950",
+   "accepted_at": "2026-12-05T07:23:35Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:35Z"
+ },
+ "evt-0035": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0035",
+   "symbol": "NVDA",
+   "as_of": "2018-01-30",
+   "target_date": "2018-01-31",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.629488,
+   "model_version": "nvda-v2",
+   "model_sha256": "ef9d35e99956fae9594367e2e55b70e8ae58cb18bdb752f86275c4d7bf0e9b34",
+   "trained_through": "2018-01-12",
+   "data_sha256": "b16e25f1a75cf4b6191a8726855dff091aaa5ac296692259f7a959ead971ac93",
+   "drift_detected": true,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "8676c8c375bf4b0f919b49559e7a1f7d",
+   "accepted_at": "2026-12-05T07:23:35Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:35Z"
+ },
+ "evt-0036": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0036",
+   "symbol": "NVDA",
+   "as_of": "2018-01-31",
+   "target_date": "2018-02-01",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.569006,
+   "model_version": "nvda-v2",
+   "model_sha256": "ef9d35e99956fae9594367e2e55b70e8ae58cb18bdb752f86275c4d7bf0e9b34",
+   "trained_through": "2018-01-12",
+   "data_sha256": "3197ffb5fa381b8161cf620b7c850aba000a980cf21b0f6310c146f8e3cfd815",
+   "drift_detected": true,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "71a912e05a0249288e203333affe8dbe",
+   "accepted_at": "2026-12-05T07:23:35Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:35Z"
+ },
+ "evt-0037": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0037",
+   "symbol": "NVDA",
+   "as_of": "2018-02-01",
+   "target_date": "2018-02-02",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.643646,
+   "model_version": "nvda-v2",
+   "model_sha256": "ef9d35e99956fae9594367e2e55b70e8ae58cb18bdb752f86275c4d7bf0e9b34",
+   "trained_through": "2018-01-12",
+   "data_sha256": "177f54b6d2f4e9b26ed3e153cc2e8ca419713ed114865ad5b404329eb5d73607",
+   "drift_detected": true,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "563c0fd68e30487fa8426ac5982c6750",
+   "accepted_at": "2026-12-05T07:23:35Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:35Z"
+ },
+ "evt-0038": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0038",
+   "symbol": "NVDA",
+   "as_of": "2018-02-02",
+   "target_date": "2018-02-05",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.621865,
+   "model_version": "nvda-v2",
+   "model_sha256": "ef9d35e99956fae9594367e2e55b70e8ae58cb18bdb752f86275c4d7bf0e9b34",
+   "trained_through": "2018-01-12",
+   "data_sha256": "5218a0f3936a64abbeb6f309331fe6b59ef231ee118e9c4061d4b32e1ace4bc3",
+   "drift_detected": true,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "5f28ced68f8b45a78eadc32092794d60",
+   "accepted_at": "2026-12-05T07:23:35Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:35Z"
+ },
+ "evt-0039": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0039",
+   "symbol": "NVDA",
+   "as_of": "2018-02-05",
+   "target_date": "2018-02-06",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.781746,
+   "model_version": "nvda-v2",
+   "model_sha256": "ef9d35e99956fae9594367e2e55b70e8ae58cb18bdb752f86275c4d7bf0e9b34",
+   "trained_through": "2018-01-12",
+   "data_sha256": "05d158844ae132060de5cb50d4357fdb6227e8ea7a244eb977fe7bc242764438",
+   "drift_detected": true,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "9cd3f99424fe44c89a68a53068cc39f8",
+   "accepted_at": "2026-12-05T07:23:35Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:35Z"
+ },
+ "evt-0040": {
+  "status": "ACCEPTED",
+  "envelope": {
+   "schema_version": "1.0",
+   "roll_no": "22I-1357",
+   "session_id": "mock-01",
+   "event_id": "evt-0040",
+   "symbol": "NVDA",
+   "as_of": "2018-02-06",
+   "target_date": "2018-02-07",
+   "status": "PREDICTED",
+   "direction": "UP",
+   "probability_up": 0.654706,
+   "model_version": "nvda-v2",
+   "model_sha256": "ef9d35e99956fae9594367e2e55b70e8ae58cb18bdb752f86275c4d7bf0e9b34",
+   "trained_through": "2018-01-12",
+   "data_sha256": "2a267eb328a7f29049b16709293a503f40ce300ba5da70a6dfff7340572724f9",
+   "drift_detected": true,
+   "reason_code": "OK"
+  },
+  "attempts": 1,
+  "receipt": {
+   "receipt_id": "cd1b9997a3e5493cbaa978237f1b3c53",
+   "accepted_at": "2026-12-05T07:23:35Z",
+   "status": "ACCEPTED"
+  },
+  "created_at": "2026-12-05T07:23:35Z"
+ }
+}

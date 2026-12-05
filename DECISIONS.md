@@ -64,3 +64,31 @@ Promote only if: >= 100 walk-forward predictions, candidate Brier <= baseline Br
 same rows, and (when an incumbent exists) candidate Brier <= incumbent Brier + 0.002.
 Failing candidates are registered but never served. Registry keeps the previous model;
 a corrupted/missing serving artifact (sha256 mismatch) falls back to it automatically.
+
+## D14 — Agent design (explicit tool policy)
+Phase state machine: WAITING (one warm-up fetch) -> OPEN (fetch, verify session_id/event_id/as_of,
+validate, drift check, predict, persist envelope, submit) -> CLOSED (one identical retry to recover a
+possibly lost receipt) -> FINISHED (settle matured labels). One decision per event: decisions.json is
+written atomically BEFORE the POST; after a restart a PENDING envelope is re-sent unchanged.
+Retries: transport/429/503 within the deadline, honouring Retry-After; 401/403/409/422/413 are final.
+Evidence goes to a persisted outbox flushed by a separate thread, so uploads never delay predictions.
+
+## D15 — Abstention rules
+Abstain only when unsafe: INVALID_DATA if the as_of bar is invalid or the snapshot cannot be hashed;
+MODEL_UNAVAILABLE if no model loads or trained_through > as_of. Earlier quarantined bars do not block a
+prediction; missing features fall back to the baseline probability. Abstentions score Brier 1.
+
+## D16 — Drift statistic and thresholds
+Data drift: two-sample KS on abs log return, log volume and intraday range, last 20 sessions vs the
+250 before; alert if min p-value < 0.001 (strict because 3 tests run every event; 20 samples is about
+one trading month). Performance drift: last 20 matured PREDICTED records, min 15, alert if model Brier >
+1.10 x baseline Brier. Only a NEW alert (no-drift -> drift) triggers retraining; data-quality failures
+skip the drift check (SKIPPED_INVALID_DATA). Mock replay on the real CSV detected a x3 return / x4
+volume shift 8 sessions after it started.
+
+## D17 — Retraining and gate in replay
+A new alert queues a background retrain on the validated history (polling continues). Insufficient
+labelled rows -> TRAIN BLOCKED, pending flag stays set, retried automatically on later events. Gate adds a
+holdout check: on the last 60 labelled rows the candidate (refit before the holdout) must not be worse
+than the incumbent + 0.002 Brier. The incumbent may have trained on those rows, so the test is
+conservative. Pass -> atomic promote + reload; fail -> REJECT, incumbent keeps serving.

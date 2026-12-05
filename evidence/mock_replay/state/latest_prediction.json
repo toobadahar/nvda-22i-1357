@@ -1,0 +1,18 @@
+{
+ "schema_version": "1.0",
+ "roll_no": "22I-1357",
+ "session_id": "mock-01",
+ "event_id": "evt-0040",
+ "symbol": "NVDA",
+ "as_of": "2018-02-06",
+ "target_date": "2018-02-07",
+ "status": "PREDICTED",
+ "direction": "UP",
+ "probability_up": 0.654706,
+ "model_version": "nvda-v2",
+ "model_sha256": "ef9d35e99956fae9594367e2e55b70e8ae58cb18bdb752f86275c4d7bf0e9b34",
+ "trained_through": "2018-01-12",
+ "data_sha256": "2a267eb328a7f29049b16709293a503f40ce300ba5da70a6dfff7340572724f9",
+ "drift_detected": true,
+ "reason_code": "OK"
+}

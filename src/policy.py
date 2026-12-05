@@ -21,3 +21,14 @@ SHRINK_GRID = (0.0, 0.25, 0.5, 0.75, 1.0)  # p = baseline + lambda * (p_model - 
 GATE_MIN_EVAL = 100               # minimum walk-forward predictions behind the decision
 GATE_MAX_BRIER_RATIO = 1.0        # candidate Brier <= baseline Brier on the same rows
 GATE_INCUMBENT_TOLERANCE = 0.002  # candidate Brier <= incumbent Brier + tolerance
+GATE_HOLDOUT = 60                 # recent labelled rows for candidate-vs-incumbent comparison
+
+# Data drift: KS test, recent window vs the window just before it
+DRIFT_REFERENCE_WINDOW = 250      # ~1 trading year of reference
+DRIFT_CURRENT_WINDOW = 20         # ~1 trading month
+DRIFT_P_VALUE = 0.001             # strict: 3 features tested every event
+
+# Performance drift on matured labels only
+PERF_WINDOW = 20
+PERF_MIN_SAMPLES = 15
+PERF_BRIER_RATIO = 1.10           # model Brier > 110% of baseline Brier

@@ -35,7 +35,7 @@ def test_final_row_is_unlabelled_and_trained_through_le_as_of():
     bars = synthetic_bars()
     ds, labels, valid = build_dataset(bars)
     assert valid[-1]["date"] not in ds.index
-    model, report = train_candidate(bars)
+    model, report, _, _ = train_candidate(bars)
     assert model is not None
     assert report["trained_through"] <= report["as_of"]
     assert report["trained_through"] == valid[-1]["date"]
@@ -48,12 +48,12 @@ def test_baseline_is_causal_and_clipped():
 
 
 def test_insufficient_data_is_blocked():
-    model, report = train_candidate(synthetic_bars(200))
+    model, report, _, _ = train_candidate(synthetic_bars(200))
     assert model is None and "insufficient" in report["blocked"]
 
 
 def test_walk_forward_report_and_probability_range():
-    model, report = train_candidate(synthetic_bars())
+    model, report, _, _ = train_candidate(synthetic_bars())
     m = report["metrics"]
     for key in ("brier", "log_loss", "accuracy", "balanced_accuracy", "baseline_brier"):
         assert key in m
@@ -64,7 +64,7 @@ def test_walk_forward_report_and_probability_range():
 
 
 def test_missing_features_fall_back_to_baseline():
-    model, _ = train_candidate(synthetic_bars())
+    model, _, _, _ = train_candidate(synthetic_bars())
     row = pd.Series({f: np.nan for f in FEATURES})
     assert predict_proba(model, row, 0.54) == 0.54
 
@@ -74,7 +74,8 @@ def test_gate_rejects_worse_than_baseline_and_incumbent():
     bad = metrics([1, 0] * 60, [0.4, 0.6] * 60, [0.5] * 120)
     assert quality_gate(good, None)["passed"]
     assert not quality_gate(bad, None)["passed"]
-    assert not quality_gate(good, {"brier": good["brier"] - 0.05})["passed"]
+    assert not quality_gate(good, {"candidate_brier": 0.25, "incumbent_brier": 0.24})["passed"]
+    assert quality_gate(good, {"candidate_brier": 0.24, "incumbent_brier": 0.25})["passed"]
 
 
 def test_registry_promote_reload_fallback_and_rollback(tmp_path):

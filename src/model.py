@@ -93,17 +93,39 @@ def choose_shrink(wf: pd.DataFrame) -> tuple[float, dict]:
     return best
 
 
-def quality_gate(candidate: dict, incumbent: dict | None) -> dict:
-    """Fixed promotion criteria. Returns {passed, checks}."""
+def holdout_compare(ds: pd.DataFrame, labels: list[dict], kind: str, lam: float,
+                    incumbent: dict | None) -> dict | None:
+    """Candidate vs incumbent on the most recent GATE_HOLDOUT labelled rows. The candidate is
+    refit only on rows matured before the holdout starts. The incumbent may have seen these
+    rows in training, which favours it: the comparison is conservative."""
+    if incumbent is None or len(ds) <= policy.GATE_HOLDOUT + policy.MIN_TRAIN_LABELS:
+        return None
+    hold = ds.iloc[-policy.GATE_HOLDOUT:]
+    train = ds[ds["next_date"] <= hold.index[0]]
+    est = fit(train, kind)
+    base = np.array([baseline_at(labels, d) for d in hold.index])
+    cand = shrink(est.predict_proba(hold[FEATURES])[:, 1], base, lam)
+    inc = np.array([predict_proba(incumbent, row, b) for (_, row), b in zip(hold.iterrows(), base,
+                                                                            strict=True)])
+    y = hold["label"].to_numpy()
+    return {"n": len(hold), "candidate_brier": float(np.mean((cand - y) ** 2)),
+            "incumbent_brier": float(np.mean((inc - y) ** 2)),
+            "baseline_brier": float(np.mean((base - y) ** 2)),
+            "from": str(hold.index[0]), "to": str(hold.index[-1])}
+
+
+def quality_gate(candidate: dict, holdout: dict | None) -> dict:
+    """Fixed promotion criteria. Returns {passed, checks, criteria}."""
     checks = {
         "min_eval": candidate["n"] >= policy.GATE_MIN_EVAL,
         "beats_baseline": candidate["brier"] <= candidate["baseline_brier"] * policy.GATE_MAX_BRIER_RATIO,
         "finite": math.isfinite(candidate["brier"]),
     }
-    if incumbent is not None:
+    if holdout is not None:
         checks["not_worse_than_incumbent"] = (
-            candidate["brier"] <= incumbent["brier"] + policy.GATE_INCUMBENT_TOLERANCE)
+            holdout["candidate_brier"] <= holdout["incumbent_brier"] + policy.GATE_INCUMBENT_TOLERANCE)
     return {"passed": all(checks.values()), "checks": checks,
             "criteria": {"GATE_MIN_EVAL": policy.GATE_MIN_EVAL,
                          "GATE_MAX_BRIER_RATIO": policy.GATE_MAX_BRIER_RATIO,
-                         "GATE_INCUMBENT_TOLERANCE": policy.GATE_INCUMBENT_TOLERANCE}}
+                         "GATE_INCUMBENT_TOLERANCE": policy.GATE_INCUMBENT_TOLERANCE,
+                         "GATE_HOLDOUT": policy.GATE_HOLDOUT}}

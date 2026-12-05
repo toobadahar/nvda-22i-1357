@@ -1,0 +1,162 @@
+{
+  "serving": "nvda-v2",
+  "previous": "nvda-v1",
+  "versions": {
+    "nvda-v1": {
+      "trained_through": "2017-12-07",
+      "as_of": "2017-12-07",
+      "data_sha256": "be5eb4d53adb64e6e9b7ad2e9ee60a856f2927d0153ab495ceadb06fe00b2598",
+      "data_ref": "csv warm-up part",
+      "kind": "logreg",
+      "shrink": 0.5,
+      "validation_metrics": {
+        "shrink": 0.5,
+        "n": 957,
+        "brier": 0.24967315615634053,
+        "log_loss": 0.6925117973691074,
+        "accuracy": 0.51619644723093,
+        "balanced_accuracy": 0.4803134169229278,
+        "baseline_brier": 0.2517139788691513,
+        "coverage": 1.0,
+        "skill_vs_baseline": 0.00810770511029768
+      },
+      "evaluation": {
+        "logreg": {
+          "shrink": 0.5,
+          "n": 957,
+          "brier": 0.24967315615634053,
+          "log_loss": 0.6925117973691074,
+          "accuracy": 0.51619644723093,
+          "balanced_accuracy": 0.4803134169229278,
+          "baseline_brier": 0.2517139788691513,
+          "coverage": 1.0,
+          "skill_vs_baseline": 0.00810770511029768
+        },
+        "hgb": {
+          "shrink": 0.25,
+          "n": 957,
+          "brier": 0.25059399371425545,
+          "log_loss": 0.694419618923817,
+          "accuracy": 0.5350052246603971,
+          "balanced_accuracy": 0.5041875567225595,
+          "baseline_brier": 0.2517139788691513,
+          "coverage": 1.0,
+          "skill_vs_baseline": 0.004449435664747314
+        }
+      },
+      "holdout": null,
+      "gate": {
+        "passed": true,
+        "checks": {
+          "min_eval": true,
+          "beats_baseline": true,
+          "finite": true
+        },
+        "criteria": {
+          "GATE_MIN_EVAL": 100,
+          "GATE_MAX_BRIER_RATIO": 1.0,
+          "GATE_INCUMBENT_TOLERANCE": 0.002,
+          "GATE_HOLDOUT": 60
+        }
+      },
+      "reason": "mock replay seed",
+      "mlflow_run_id": "4ab25055f34a4c94b8502f2b22615cdd",
+      "model_version": "nvda-v1",
+      "model_path": "evidence/mock_replay/models/nvda-v1/model.joblib",
+      "model_sha256": "7ec7600f484a1cf97c830c69d92b3d65c986c04421da89f692b746d182260f45",
+      "registered_at": "2026-12-05T07:23:27Z"
+    },
+    "nvda-v2": {
+      "trained_through": "2018-01-12",
+      "as_of": "2018-01-12",
+      "data_sha256": "9dfe8f44a0d27c5f38a674fd7acf8254a7e0a669af500d94235ce7237749e014",
+      "data_ref": "replay history snapshot",
+      "kind": "logreg",
+      "shrink": 0.75,
+      "validation_metrics": {
+        "shrink": 0.75,
+        "n": 513,
+        "brier": 0.2462727345889367,
+        "log_loss": 0.6859119241120245,
+        "accuracy": 0.5633528265107213,
+        "balanced_accuracy": 0.4982702451132485,
+        "baseline_brier": 0.2495798137318605,
+        "coverage": 1.0,
+        "skill_vs_baseline": 0.013250587431228755
+      },
+      "evaluation": {
+        "logreg": {
+          "shrink": 0.75,
+          "n": 513,
+          "brier": 0.2462727345889367,
+          "log_loss": 0.6859119241120245,
+          "accuracy": 0.5633528265107213,
+          "balanced_accuracy": 0.4982702451132485,
+          "baseline_brier": 0.2495798137318605,
+          "coverage": 1.0,
+          "skill_vs_baseline": 0.013250587431228755
+        },
+        "hgb": {
+          "shrink": 0.0,
+          "n": 513,
+          "brier": 0.2495798137318605,
+          "log_loss": 0.6925484479670666,
+          "accuracy": 0.5419103313840156,
+          "balanced_accuracy": 0.490823766677009,
+          "baseline_brier": 0.2495798137318605,
+          "coverage": 1.0,
+          "skill_vs_baseline": 0.0
+        }
+      },
+      "holdout": {
+        "n": 60,
+        "candidate_brier": 0.24028391534084378,
+        "incumbent_brier": 0.24024416082387628,
+        "baseline_brier": 0.2506203703703704,
+        "from": "2017-10-17",
+        "to": "2018-01-11"
+      },
+      "gate": {
+        "passed": true,
+        "checks": {
+          "min_eval": true,
+          "beats_baseline": true,
+          "finite": true,
+          "not_worse_than_incumbent": true
+        },
+        "criteria": {
+          "GATE_MIN_EVAL": 100,
+          "GATE_MAX_BRIER_RATIO": 1.0,
+          "GATE_INCUMBENT_TOLERANCE": 0.002,
+          "GATE_HOLDOUT": 60
+        }
+      },
+      "reason": "drift alert evt-0024-drift_check-00114",
+      "mlflow_run_id": "beab6b8393424f109718431a6b9dedbe",
+      "model_version": "nvda-v2",
+      "model_path": "evidence/mock_replay/models/nvda-v2/model.joblib",
+      "model_sha256": "ef9d35e99956fae9594367e2e55b70e8ae58cb18bdb752f86275c4d7bf0e9b34",
+      "registered_at": "2026-12-05T07:23:34Z"
+    }
+  },
+  "promotions": [
+    {
+      "at": "2026-12-05T07:23:27Z",
+      "action": "PROMOTE",
+      "reason": "mock replay seed",
+      "old_version": null,
+      "old_sha256": null,
+      "new_version": "nvda-v1",
+      "new_sha256": "7ec7600f484a1cf97c830c69d92b3d65c986c04421da89f692b746d182260f45"
+    },
+    {
+      "at": "2026-12-05T07:23:34Z",
+      "action": "PROMOTE",
+      "reason": "drift alert evt-0024-drift_check-00114",
+      "old_version": "nvda-v1",
+      "old_sha256": "7ec7600f484a1cf97c830c69d92b3d65c986c04421da89f692b746d182260f45",
+      "new_version": "nvda-v2",
+      "new_sha256": "ef9d35e99956fae9594367e2e55b70e8ae58cb18bdb752f86275c4d7bf0e9b34"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "trained_through": "2017-12-07",
+  "as_of": "2017-12-07",
+  "data_sha256": "be5eb4d53adb64e6e9b7ad2e9ee60a856f2927d0153ab495ceadb06fe00b2598",
+  "data_ref": "csv warm-up part",
+  "kind": "logreg",
+  "shrink": 0.5,
+  "validation_metrics": {
+    "shrink": 0.5,
+    "n": 957,
+    "brier": 0.24967315615634053,
+    "log_loss": 0.6925117973691074,
+    "accuracy": 0.51619644723093,
+    "balanced_accuracy": 0.4803134169229278,
+    "baseline_brier": 0.2517139788691513,
+    "coverage": 1.0,
+    "skill_vs_baseline": 0.00810770511029768
+  },
+  "evaluation": {
+    "logreg": {
+      "shrink": 0.5,
+      "n": 957,
+      "brier": 0.24967315615634053,
+      "log_loss": 0.6925117973691074,
+      "accuracy": 0.51619644723093,
+      "balanced_accuracy": 0.4803134169229278,
+      "baseline_brier": 0.2517139788691513,
+      "coverage": 1.0,
+      "skill_vs_baseline": 0.00810770511029768
+    },
+    "hgb": {
+      "shrink": 0.25,
+      "n": 957,
+      "brier": 0.25059399371425545,
+      "log_loss": 0.694419618923817,
+      "accuracy": 0.5350052246603971,
+      "balanced_accuracy": 0.5041875567225595,
+      "baseline_brier": 0.2517139788691513,
+      "coverage": 1.0,
+      "skill_vs_baseline": 0.004449435664747314
+    }
+  },
+  "holdout": null,
+  "gate": {
+    "passed": true,
+    "checks": {
+      "min_eval": true,
+      "beats_baseline": true,
+      "finite": true
+    },
+    "criteria": {
+      "GATE_MIN_EVAL": 100,
+      "GATE_MAX_BRIER_RATIO": 1.0,
+      "GATE_INCUMBENT_TOLERANCE": 0.002,
+      "GATE_HOLDOUT": 60
+    }
+  },
+  "reason": "mock replay seed",
+  "mlflow_run_id": "4ab25055f34a4c94b8502f2b22615cdd",
+  "model_version": "nvda-v1",
+  "model_path": "evidence/mock_replay/models/nvda-v1/model.joblib",
+  "model_sha256": "7ec7600f484a1cf97c830c69d92b3d65c986c04421da89f692b746d182260f45",
+  "registered_at": "2026-12-05T07:23:27Z"
+}
