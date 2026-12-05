@@ -1,0 +1,27 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# data (versioned by DVC, not Git)
+/data/*.csv
+
+# models and experiment stores
+/models/
+/mlruns/
+/mlartifacts/
+*.joblib
+
+# raw runtime evidence (exported summaries stay in Git)
+/evidence/raw/
+/evidence/snapshots/
+/evidence/outbox/
+/evidence/state/
+/evidence/*.jsonl
