@@ -104,3 +104,21 @@ Slack: the webhook lives only in .env and reaches Alertmanager as a Docker secre
 Alert rules: drift detected, data validation failures in 15 min, >2 submission failures in 15 min,
 service down 1 min. Optional profiles: `mock` (local mock market that continues after the CSV with
 synthetic sessions) and `mlflow` (MLflow UI).
+
+## D19 — Verified outcomes
+Mock replay on the real CSV (40 events): 39 accepted (stale event correctly not submitted),
+malformed bar -> INVALID_DATA abstention with drift check skipped, 503/429 retried with identical
+payloads, shift -> drift detected at evt-0024 -> retrain -> gate PASS -> promoted (evidence/mock_replay).
+Forced rejection, blocked retrain with automatic resume, crash-restart idempotency and fallback after a
+corrupted model are covered by tests (tests/test_agent.py, tests/test_model.py).
+
+## Debugging log (AI mistakes caught)
+1. DVC: `git add data/.gitignore` failed because the root .gitignore already ignores data/*.csv, so the
+   commit and tag silently did not happen. Caught in a sandbox run; command removed.
+2. MLflow 3.18 rejects the file store by default; opted in explicitly (D12).
+3. Lightweight git tags are not pushed by --follow-tags; pushed explicitly.
+4. Registry stored model paths relative to the training folder, so a registry copied into the container
+   would not load (/ready 503). Now resolved inside the registry folder; regression test added.
+5. Compose mock replayed CSV dates earlier than the seed model's trained_through, which would force
+   MODEL_UNAVAILABLE abstentions; the mock now continues after the CSV with synthetic sessions.
+6. WSL could not see Docker until Docker Desktop's WSL integration was enabled for Ubuntu.

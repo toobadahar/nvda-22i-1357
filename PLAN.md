@@ -35,3 +35,4 @@ marks taken early (CI, DVC), polish last.
 - Stages re-ordered to the detailed S2-S10 prompt list (data+DVC, ML, MLflow, API, agent, drift, Docker/monitoring, CI last).
 - Stage 2 code done: validation, quarantine, labels, canonical hash, history store; 32 tests.
 - Stage 3+4 done: logreg (shrink 0.5) walk-forward Brier 0.2493 vs baseline 0.2515 (skill 0.9%), 998 preds; MLflow runs v1 (dvc-v1) + v2 (dvc-v2), both promoted; reload verified.
+- S6-S8 done: agent + drift + retrain (mock replay on real CSV: drift -> retrain -> promote), compose stack with Prometheus/Alertmanager/Grafana; close-out docs and submission.json.
